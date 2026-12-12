@@ -1,0 +1,73 @@
+/* The cover: one screen, one plate. The plate fills it; the name sits in front, alone. */
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100svh;
+  min-block-size: 22rem;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.plate,
+.still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* A picture of the same plate, for browsers that cannot draw it live and for pages without scripts. */
+.still {
+  background: url("/plates/cover-wide.webp") center / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  .still {
+    background-image: url("/plates/cover-tall.webp");
+  }
+}
+
+/* Centred in the space above the footer, which lifts the name a little above the true centre. */
+.main {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+}
+
+/*
+ * The wordmark: Instrument Sans 500, tracked in by 0.035em, always ivory.
+ * Its size follows the width, about half of a desktop screen and three quarters of a phone,
+ * and is capped by the height so that a short window still shows space above and below it.
+ */
+.wordmark {
+  margin: 0;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: min(clamp(3rem, 2.03rem + 11.1vw, 21rem), 30svh);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--ivory);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-block-size: 72px;
+  padding: 14px var(--page-margin);
+  padding-block-end: max(14px, env(safe-area-inset-bottom));
+}
+
+.legal {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted);
+}

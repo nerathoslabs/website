@@ -1,0 +1,25 @@
+.button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--carbon);
+  color: var(--ivory);
+  cursor: pointer;
+  transition: border-color 200ms;
+}
+
+.button:hover {
+  border-color: var(--muted);
+}
+
+.button svg {
+  display: block;
+  inline-size: 18px;
+  block-size: 18px;
+  fill: currentColor;
+}

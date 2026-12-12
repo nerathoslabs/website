@@ -1,0 +1,100 @@
+/*
+ * Nerathos tokens. The site is dark only for now; the light theme is still to be designed.
+ *
+ * Carbon is the ground and ivory the text. Lavender is for links and focus.
+ * Indigo and lime belong to the art: the plate prints with them and nothing else uses them.
+ * The plate's shader holds the same inks as constants, so change them in both places.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --carbon: #0d0e12;
+  --ivory: #eeede3;
+  --text: #d8d7ce;
+  --muted: #959ab0;
+  --lavender: #a5afe8;
+  --indigo: #343c87;
+  --lime: #d9e58d;
+  --line: #303345;
+
+  --page-margin: clamp(20px, 4vw, 64px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--carbon);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--carbon);
+  color: var(--ivory);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--carbon);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--lavender);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * The page for an address that does not exist. Its styles live here because a stylesheet
+ * of its own would be preloaded on every page, the cover included.
+ */
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-block-size: 100svh;
+  padding: var(--page-margin);
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+
+.not-found p {
+  margin: 0;
+  max-inline-size: 36em;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
