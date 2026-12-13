@@ -1,0 +1,39 @@
+/* The disc is 210px wide in the original 2400 × 842 composition.
+   The ridge mask only occludes its lower edge. */
+.moon {
+  position: absolute;
+  top: calc(100% * 298.3652 / 842);
+  left: calc(100% * 601.05 / 2400);
+  width: calc(100% * 210 / 2400);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #131937;
+  mask: url("/plates/local-night-ridge.svg") center / 100% 100% no-repeat;
+}
+
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  /* Two moon widths form a complete repeat; the extra width fills the aperture. */
+  background: url("/plates/local-night-stars.webp") 0 0 / calc(100% * 2 / 3) 100% repeat-x;
+  animation: drift 44s linear infinite;
+}
+
+.moon[data-paused="true"]::before { animation-play-state: paused; }
+
+@keyframes drift {
+  to { transform: translateX(calc(-100% * 2 / 3)); }
+}
+
+@media (max-aspect-ratio: 3/2) {
+  .moon {
+    /* This crop starts at x=96 and is 1052 source pixels wide. */
+    left: calc(100% * 505.05 / 1052);
+    width: calc(100% * 210 / 1052);
+  }
+}

@@ -10,7 +10,7 @@ export type Motion = {
 };
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
-const SERVER: Motion = { paused: false, available: true };
+const SERVER: Motion = { paused: true, available: true };
 
 const listeners = new Set<() => void>();
 /** null means the visitor has not chosen: follow the system's motion preference. */

@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Literata } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const sans = Instrument_Sans({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/InstrumentSans-Variable.woff2",
+  weight: "400 700",
   variable: "--font-sans",
   display: "swap",
 });
 
-/* The reading typeface. Not preloaded: the cover has no text to read, so only pages that set it fetch it. */
-const serif = Literata({
-  subsets: ["latin"],
-  axes: ["opsz"],
+const serif = localFont({
+  src: "./fonts/Literata-Variable.woff2",
+  weight: "200 900",
   variable: "--font-serif",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -38,8 +37,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0d0e12",
+  colorScheme: "light",
+  themeColor: "#f2f0e7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
